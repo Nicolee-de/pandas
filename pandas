@@ -1,0 +1,76 @@
+# Import libraries
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# -------------------------------
+# Task 1: Load and Explore Dataset
+# -------------------------------
+
+# Load dataset (Iris dataset from seaborn’s repository, or local CSV if available)
+url = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv"
+df = pd.read_csv(url)
+
+# Display first few rows
+print("First 5 rows:")
+print(df.head())
+
+# Dataset info
+print("\nDataset Info:")
+print(df.info())
+
+# Check for missing values
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# Clean dataset (drop rows with missing values if any)
+df = df.dropna()
+
+# -------------------------------
+# Task 2: Basic Data Analysis
+# -------------------------------
+
+# Basic statistics
+print("\nStatistical Summary:")
+print(df.describe())
+
+# Group by species and compute mean of numerical columns
+grouped = df.groupby("species").mean()
+print("\nMean values grouped by species:")
+print(grouped)
+
+# -------------------------------
+# Task 3: Data Visualization
+# -------------------------------
+
+# 1. Line chart (trend of sepal_length across rows, just for demonstration)
+plt.figure(figsize=(8,5))
+plt.plot(df.index, df["sepal_length"], label="Sepal Length", color="blue")
+plt.title("Line Chart: Sepal Length Trend")
+plt.xlabel("Index")
+plt.ylabel("Sepal Length")
+plt.legend()
+plt.show()
+
+# 2. Bar chart (average petal length per species)
+plt.figure(figsize=(8,5))
+grouped["petal_length"].plot(kind="bar", color="green")
+plt.title("Average Petal Length per Species")
+plt.xlabel("Species")
+plt.ylabel("Average Petal Length")
+plt.show()
+
+# 3. Histogram (distribution of sepal_width)
+plt.figure(figsize=(8,5))
+plt.hist(df["sepal_width"], bins=15, color="orange", edgecolor="black")
+plt.title("Histogram: Sepal Width Distribution")
+plt.xlabel("Sepal Width")
+plt.ylabel("Frequency")
+plt.show()
+
+# 4. Scatter plot (relationship between petal_length and petal_width)
+plt.figure(figsize=(8,5))
+plt.scatter(df["petal_length"], df["petal_width"], c="red")
+plt.title("Scatter Plot: Petal Length vs Petal Width")
+plt.xlabel("Petal Length")
+plt.ylabel("Petal Width")
+plt.show()
